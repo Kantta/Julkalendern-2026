@@ -1,0 +1,114 @@
+:root {
+    --bg-page: #1A1418;          /* Soft warm plum-charcoal */
+    --door-locked: #33252C;      /* Muted mulled-wine slate */
+    --door-locked-border: #523B46; /* Soft plum border */
+    --text-main: #EAE0D5;        /* Soft parchment (easy on the eyes) */
+    --accent-glogg: #8E293A;     /* Deep spiced glögg crimson */
+    --accent-spruce: #3A634D;    /* Cozy pine/spruce green */
+    --accent-amber: #DDA853;     /* Soft candlelight amber */
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    text-align: center;
+    margin: 0;
+    padding: 20px 10px;
+}
+
+h1 {
+    color: var(--accent-amber);
+    margin-bottom: 0.3em;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+.calendar-door {
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    border: 3px solid var(--door-locked-border);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--text-main);
+    text-decoration: none;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.55);
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.calendar-door.locked {
+    background-color: var(--door-locked);
+    cursor: not-allowed;
+}
+
+.calendar-door.unlocked {
+    border-color: var(--accent-spruce);
+    cursor: pointer;
+}
+
+.calendar-door.unlocked .door-number {
+    display: none;
+}
+
+.calendar-door.unlocked:hover {
+    transform: scale(1.05) rotate(1deg);
+    border-color: var(--accent-amber);
+    box-shadow: 0 4px 18px rgba(221, 168, 83, 0.45);
+}
+
+.calendar-door.unlocked[data-date="1"] { background-image: url('images/day01.jpg'); }
+.calendar-door.unlocked[data-date="2"] { background-image: url('images/day02.jpg'); }
+.calendar-door.unlocked[data-date="3"] { background-image: url('images/day03.jpg'); }
+.calendar-door.unlocked[data-date="4"] { background-image: url('images/day04.jpg'); }
+.calendar-door.unlocked[data-date="5"] { background-image: url('images/day05.jpg'); }
+.calendar-door.unlocked[data-date="6"] { background-image: url('images/day06.jpg'); }
+.calendar-door.unlocked[data-date="7"] { background-image: url('images/day07.jpg'); }
+.calendar-door.unlocked[data-date="8"] { background-image: url('images/day08.jpg'); }
+.calendar-door.unlocked[data-date="9"] { background-image: url('images/day09.jpg'); }
+.calendar-door.unlocked[data-date="10"] { background-image: url('images/day10.jpg'); }
+.calendar-door.unlocked[data-date="11"] { background-image: url('images/day11.jpg'); }
+.calendar-door.unlocked[data-date="12"] { background-image: url('images/day12.jpg'); }
+.calendar-door.unlocked[data-date="13"] { background-image: url('images/day13.jpg'); }
+.calendar-door.unlocked[data-date="14"] { background-image: url('images/day14.jpg'); }
+.calendar-door.unlocked[data-date="15"] { background-image: url('images/day15.jpg'); }
+.calendar-door.unlocked[data-date="16"] { background-image: url('images/day16.jpg'); }
+.calendar-door.unlocked[data-date="17"] { background-image: url('images/day17.jpg'); }
+.calendar-door.unlocked[data-date="18"] { background-image: url('images/day18.jpg'); }
+.calendar-door.unlocked[data-date="19"] { background-image: url('images/day19.jpg'); }
+.calendar-door.unlocked[data-date="20"] { background-image: url('images/day20.jpg'); }
+.calendar-door.unlocked[data-date="21"] { background-image: url('images/day21.jpg'); }
+.calendar-door.unlocked[data-date="22"] { background-image: url('images/day22.jpg'); }
+.calendar-door.unlocked[data-date="23"] { background-image: url('images/day23.jpg'); }
+.calendar-door.unlocked[data-date="24"] { background-image: url('images/day24.jpg'); }
+
+@media (max-width: 900px) {
+    .calendar-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+}
